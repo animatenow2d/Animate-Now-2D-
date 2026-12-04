@@ -1,0 +1,58 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Packages, Price & Estimate – Animate Now 2D</title><link rel="icon" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-p="pack">
+<main>
+<header class="wrap ph0"><span class="chip"><i></i>Live estimate</span><h1>Packages <span class="g">&amp; Price</span></h1><p class="sub">Package chuno, length set karo. Total price turant dikhega aur ek click mein Gmail par message ready.</p></header>
+<section class="wrap est" style="padding-top:40px">
+ <form id="f" onsubmit="return false">
+  <h2 style="font-size:30px">1. Package chuno</h2>
+  <div class="pk" id="pk" style="margin-top:22px"></div>
+  <div class="opt" id="opt">
+   <h2 style="font-size:30px;margin:14px 0 0">2. Video ki details</h2>
+   <div class="fld"><span>Video length (minutes)</span><div class="stp"><button type="button" id="mi" aria-label="Kam karo">−</button><output id="mv">2 min</output><button type="button" id="pl" aria-label="Badhao">+</button></div></div>
+   <label class="tg"><input type="checkbox" id="vo"><span>Voiceover chahiye? <small style="color:var(--mu)">₹400 per 5 min tak ka audio. Apna voiceover ho to script ke saath bhej do.</small></span></label>
+   <div class="fld"><span>Output format</span><select class="inp" id="fm"><option>Landscape + Vertical (dono)</option><option>Landscape 1920×1080</option><option>Vertical 1080×1920</option></select></div>
+  </div>
+  <div class="opt"><h2 style="font-size:30px;margin:14px 0 0">3. Aapki jaankari</h2>
+   <div class="fld"><span>Aapka naam</span><input class="inp" id="nm" placeholder="Jaise: Rahul Sharma" autocomplete="name"></div>
+   <div class="fld"><span>Story ya video kis baare mein hai? (optional)</span><textarea class="inp" id="ab" rows="3" placeholder="Short mein likh do"></textarea></div>
+  </div>
+ </form>
+ <aside class="card sum" data-tilt>
+  <h3 style="font-size:26px">Aapka estimate</h3>
+  <div class="ln"><span>Package</span><b id="sp">-</b></div>
+  <div class="ln"><span>Calculation</span><b id="sc">-</b></div>
+  <div class="ln" id="lv"><span>Voiceover</span><b id="sv">Nahi</b></div>
+  <div class="ln"><span>Delivery</span><b id="sd">24–48 hours</b></div>
+  <div class="tot g cnt-live" id="tt">₹0</div><p class="note">Final price script aur package agree hone ke baad confirm hota hai.</p>
+  <div class="pay"><div>Character sheet<b id="p1"></b>10%</div><div>Sample<b id="p2"></b>50%</div><div>Final<b id="p3"></b>40%</div></div>
+  <a class="btn" id="mt" href="#">✉️ Email bhejo</a>
+  <a class="btn o" id="gm" href="#" target="_blank" rel="noopener">Gmail Web mein kholo</a>
+  <p class="note">Button dabate hi mail khulega, jisme package, price aur details pehle se likhi hongi. Aapko bas Send dabana hai.</p>
+ </aside>
+</section>
+<section class="wrap"><div class="cta rv"><h2>Pehle sample dekhna hai?</h2><p class="sub" style="margin:0 auto 26px">Hamari live animations phones mein dekho.</p><a class="btn" href="animation.html">🎬 Samples dekho</a></div></section>
+</main>
+<script src="app.js"></script>
+<script>
+const PK=[
+{n:'Starter',p:1250,f:['Up to 2 characters','3 different backgrounds','Basic character animation','Light editing only','Character sheet + sample first','1 free revision at sample stage']},
+{n:'Standard',p:2000,f:['Up to 3 characters','4 backgrounds with simple scene elements','Basic editing','Character sheet + sample first','1 free revision at sample stage']},
+{n:'Advanced',p:3000,f:['Up to 4 characters','Richly animated backgrounds, parallax, moving lights','Dynamic camera moves & smoother transitions','Character sheet + sample first','1 free revision at sample stage']},
+{n:'Premium',p:5000,tag:'Most complete',f:['Up to 5 characters','Different background for every line','Heavy motion animation throughout','Custom caption for each line','2 free revisions at sample stage + 1 after full video']},
+{n:'Wedding E-Invite',p:1500,flat:1,f:['3D Book Opening','Scroll Reveal + Confetti','Swipe Cards','Petals & Music','Royal Design']}];
+let sel=1,min=2;
+$('#pk').innerHTML=PK.map((k,i)=>`<label>${k.tag?`<span class="tag">${k.tag}</span>`:''}<input type="radio" name="pk" value="${i}" ${i==sel?'checked':''}><div class="card" data-tilt><h3>${k.n}</h3><div class="pr g">${inr(k.p)} <small>${k.flat?'flat':'/min'}</small></div><ul>${k.f.map(x=>`<li>${x}</li>`).join('')}</ul></div></label>`).join('');
+const T=$('#tt'),E=a=>encodeURIComponent(a);
+function calc(){const k=PK[sel],vo=$('#vo').checked&&!k.flat,vc=vo?Math.ceil(min/5)*400:0,base=k.flat?k.p:k.p*min,tot=base+vc;
+ $('#opt').style.display=k.flat?'none':'grid';
+ $('#mv').textContent=min+' min';$('#sp').textContent=k.n;$('#sc').textContent=k.flat?'Flat price':`${inr(k.p)} × ${min} min = ${inr(base)}`;
+ $('#sv').textContent=vo?`Haan, ${inr(vc)}`:'Nahi';$('#lv').style.display=k.flat?'none':'flex';$('#sd').textContent=k.flat?'Script/details ke baad confirm':'24–48 hours';
+ countTo(T,tot);$('#p1').textContent=inr(tot*.1);$('#p2').textContent=inr(tot*.5);$('#p3').textContent=inr(tot*.4);
+ const nm=$('#nm').value.trim(),ab=$('#ab').value.trim(),sub=`Estimate request: ${k.n}${k.flat?'':' · '+min+' min'} · ${inr(tot)}`;
+ const body=`Hello Animate Now 2D,\n\nMujhe ye project start karna hai:\n\nPackage: ${k.n} (${inr(k.p)}${k.flat?' flat':'/min'})\n`+(k.flat?'':`Video length: ${min} min\nVoiceover: ${vo?'Haan ('+inr(vc)+')':'Nahi, apna voiceover dunga / chahiye nahi'}\nFormat: ${$('#fm').value}\n`)+`\nTotal estimate: ${inr(tot)}\nPayment: 10% ${inr(tot*.1)} · 50% ${inr(tot*.5)} · 40% ${inr(tot*.4)}\n`+(k.flat?'':'Delivery: 24–48 hours\n')+`\nNaam: ${nm||'-'}\nStory/Script: ${ab||'Main script baad mein bhejunga'}\n\nThank you.`;
+ $('#mt').href=`mailto:${MAIL}?subject=${E(sub)}&body=${E(body)}`;
+ $('#gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${E(sub)}&body=${E(body)}`}
+$('#f').addEventListener('input',e=>{if(e.target.name=='pk')sel=+e.target.value;calc()});
+$('#mi').onclick=()=>{min=Math.max(.5,min-.5);calc()};$('#pl').onclick=()=>{min=Math.min(60,min+.5);calc()};
+$('#fm').onchange=calc;calc();
+</script></body></html>
